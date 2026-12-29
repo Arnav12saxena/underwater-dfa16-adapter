@@ -1,0 +1,23 @@
+# Python / Jupyter
+__pycache__/
+*.py[cod]
+*$py.class
+.ipynb_checkpoints/
+.pytest_cache/
+*.egg-info/
+.venv/
+venv/
+
+# Large datasets, outputs, and local experiment assets
+outputs/
+duo_yolo/
+ruod4/
+Shallow-UWnet/
+detectors/*.pt
+adapters/*.pt
+*.ckpt
+results_cache.json
+
+# OS
+.DS_Store
+Thumbs.db
