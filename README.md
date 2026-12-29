@@ -45,6 +45,35 @@ Without retraining, the YOLOv8n-trained DFA-16 transfers directly to unseen YOLO
 * **Frozen Shallow-UWnet:** **219,456** parameters, **43.3 GFLOPs** (~83% of pipeline FLOPs), **+4.8 ms** latency.
 * **Full pipeline (detector + enhancer + DFA-16):** **30.2 ms/frame** (~33.1 FPS on YOLOv8n; 25.8 to 33.1 FPS across tested detectors).
 
-## Repository Status
+## Repository Structure
 
-Training/evaluation scripts, RUOD-4 perceptual-hash deduplication splits, and trained DFA-16 adapter weights are being organized and uploaded here alongside the manuscript revision.
+| Path | Contents | Manuscript Mapping |
+|---|---|---|
+| `notebooks/DFA16_master_notebook.ipynb` | End-to-end master notebook with self-checks | Tables 2 to 10, Figs. 3 to 6 |
+| `scripts/01` to `05` | Config, Shallow-UWnet & DFA-16 forward-hook pipeline, COCO evaluator, training loop (`L_det + lambda * L1`) | Section 3 & Section 4 |
+| `scripts/06_table3_duo_test_AP_lambda_sweep.py` | DUO test baselines & $\lambda$ sweep | Table 2 & Fig. 3 |
+| `scripts/07_table4_psnr_ssim_fid_kid.py` | PSNR, SSIM, FID, and KID vs. raw frames | Table 3 |
+| `scripts/08_table5_uciqe_uiqm_no_reference.py` | UCIQE & UIQM-style no-reference metrics | Table 4 |
+| `scripts/09_fig4_qualitative.py` | Qualitative detection grid overlays | Fig. 4 |
+| `scripts/10_table6_cross_detector_transfer.py` | Zero-shot transfer to YOLO11s, YOLO11n, YOLO26n | Table 5 & Fig. 5 |
+| `scripts/11_table7_adapter_trained_against_yolo11s.py` | Symmetry check with YOLO11s-trained adapter | Table 6 |
+| `scripts/12_table10_ruod4_cross_dataset_and_bootstrap.py` | RUOD-4 cross-dataset & in-domain bootstrap eval | Table 9 |
+| `scripts/13_table11_params_gflops_latency.py` | Parameter count, GFLOPs, and standalone GPU latency | Table 10 & Fig. 6 |
+| `scripts/14_table12_ros2_latency_from_logs.py` & `ros2/` | Optional ROS 2 Humble nodes and logged round data | Supplementary deployment runtime |
+| `scripts/15_tables8_9_unfreezing_and_structural_ablations.py` | Detector unfreezing & adapter structural ablations | Tables 7 & 8 |
+| `scripts/16_summary_of_self_checks.py` & `scripts/run_all_in_order.py` | Unified runner and verification checks | All tables |
+| `requirements.txt` | Exact Python/PyTorch/Ultralytics package versions | Section 4.3 |
+
+## Setup & Reproduction
+
+1. Install dependencies:
+   ```bash
+   pip install -r requirements.txt
+   ```
+2. Edit the paths in `scripts/01_config_paths_cache_paper_values.py` (or Cell 1 of `notebooks/DFA16_master_notebook.ipynb`):
+   * `DUO_DIR`: DUO dataset in 4-class YOLO format (`images/{train,val,test}`, `labels/{train,val,test}`, `data.yaml`).
+   * `SUWN_DIR`: Shallow-UWnet (`model.py` and `snapshots/model.ckpt`, from Naik et al., AAAI 2021 / `mkartik/Shallow-UWnet`).
+   * `RUOD4_DIR`: Filtered 4-class RUOD-4 split (needed for Table 9).
+3. Run `python scripts/run_all_in_order.py` (set `QUICK = False` for full evaluation; trained adapters and detectors are trained automatically if missing).
+
+*Note on assets:* Large datasets (DUO, RUOD) and pretrained checkpoints (`detectors/`, `adapters/`) are omitted from git history; trained DFA-16 adapter weights (`feat_h16_s{seed}_lam{lam}.pt`) and perceptual-hash deduplication lists can be added upon upload or provided upon request.

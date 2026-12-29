@@ -1,0 +1,12 @@
+{
+  "mode": "detector_only",
+  "frames": 200,
+  "adapter_params": 2128,
+  "enhancer_ms": 0.12135570505051874,
+  "detector_ms": 37.760290065234585,
+  "total_mean_ms": 55.92019032996177,
+  "total_median_ms": 37.23336199982441,
+  "total_p95_ms": 126.45272479458069,
+  "fps": 17.882628690986497,
+  "mean_detections": 9.19
+}

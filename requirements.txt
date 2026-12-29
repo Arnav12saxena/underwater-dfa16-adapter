@@ -1,0 +1,16 @@
+# Versions reported in the paper (Section IV, Hardware and software). Newer versions usually work.
+# Python 3.12, Windows 11 for accuracy experiments; WSL2 Ubuntu 22.04 + ROS 2 Humble for the deployment.
+torch==2.6.0
+ultralytics==8.4.202
+torchmetrics==1.9.0
+faster-coco-eval==1.8.0
+pycocotools==2.0.11
+# used by the notebook as well
+torchvision
+numpy
+opencv-python
+pillow
+pandas
+matplotlib
+pyyaml
+torch-fidelity
